@@ -1,0 +1,41 @@
+# Ollama Configuration for Agentic Mathematical Engine
+# This file configures the local LLM connection and model settings
+
+[server]
+# Ollama server URL (default local installation)
+base_url = "http://localhost:11434"
+
+# Connection timeout in milliseconds
+connect_timeout_ms = 10000
+
+# Read timeout in milliseconds
+read_timeout_ms = 60000
+
+[model]
+# Default model for all agents
+# Using DeepSeek-R1 for reasoning capabilities
+default = "deepseek-r1:latest"
+
+# Fallback chain (tried in order if primary fails)
+fallback_chain = [
+    "deepseek-r1:latest",
+    "llama3.1:8b",
+    "mistral:7b"
+]
+
+[options]
+# Temperature (0.0 = deterministic, 1.0 = creative)
+# Lower is better for mathematical reasoning
+temperature = 0.1
+
+# Number of tokens to predict
+num_predict = 4096
+
+# Context window size
+num_ctx = 8192
+
+# Top-p sampling (nucleus sampling)
+top_p = 0.9
+
+# Repeat penalty to reduce repetition
+repeat_penalty = 1.1

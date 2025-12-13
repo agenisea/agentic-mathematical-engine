@@ -1,0 +1,56 @@
+# Pipeline Configuration for Agentic Mathematical Engine
+# Global settings for the multi-agent orchestration
+
+[events]
+# Real-time feedback settings
+emit_llm_tokens = true      # Stream LLM tokens for reasoning visibility
+emit_reasoning = true       # Emit agent thinking events
+emit_intermediate = true    # Emit intermediate computation results
+
+# Event buffer size (events dropped if consumer too slow)
+buffer_size = 1000
+
+[budget]
+# Token budget management
+total_budget = 16384        # Total tokens for entire pipeline
+
+# Per-agent budgets
+interpreter_budget = 2048
+planner_budget = 4096
+executor_budget = 2048
+verifier_budget = 1024
+explainer_budget = 4096
+
+# Soft limit triggers warning (ratio of total)
+soft_limit_ratio = 0.85
+
+[resilience]
+# Circuit breaker settings
+interpreter_failure_threshold = 3
+planner_failure_threshold = 2
+executor_failure_threshold = 5
+verifier_failure_threshold = 3
+explainer_failure_threshold = 2
+
+# Recovery timeout in milliseconds
+recovery_timeout_ms = 30000
+
+# Maximum retries per agent
+max_retries = 3
+
+# Maximum replanning attempts
+max_replans = 3
+
+# Enable fallback to rule-based system
+enable_fallback = true
+
+[timeout]
+# Global timeout for entire pipeline (milliseconds)
+global_timeout_ms = 180000  # 3 minutes
+
+# Per-stage timeouts
+interpret_timeout_ms = 30000
+plan_timeout_ms = 60000
+execute_timeout_ms = 60000
+verify_timeout_ms = 30000
+explain_timeout_ms = 60000

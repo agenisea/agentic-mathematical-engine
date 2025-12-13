@@ -1,0 +1,42 @@
+# Agent Configuration for Agentic Mathematical Engine
+# Per-agent settings for the multi-agent pipeline
+
+[interpreter]
+# Intent detection agent
+model = "deepseek-r1:latest"
+temperature = 0.1
+max_input_tokens = 2048
+max_output_tokens = 1024
+timeout_ms = 30000
+
+[planner]
+# Problem decomposition agent
+model = "deepseek-r1:latest"
+temperature = 0.2
+max_input_tokens = 4096
+max_output_tokens = 2048
+timeout_ms = 60000
+
+[executor]
+# Tool mapping and invocation agent
+model = "deepseek-r1:latest"
+temperature = 0.0
+max_input_tokens = 2048
+max_output_tokens = 512
+timeout_ms = 30000
+
+[verifier]
+# Result validation agent
+model = "deepseek-r1:latest"
+temperature = 0.0
+max_input_tokens = 1024
+max_output_tokens = 512
+timeout_ms = 30000
+
+[explainer]
+# Explanation generation agent
+model = "deepseek-r1:latest"
+temperature = 0.3
+max_input_tokens = 4096
+max_output_tokens = 2048
+timeout_ms = 60000
